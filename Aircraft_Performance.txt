@@ -1,0 +1,10 @@
+The range of the aircraft is 3000.00 miles.
+The endurance of the aircraft is 20.00 hours.
+The total weight of everything in the aircraft is 12500 pounds.
+The center of gravity of the aircraft is at 0.833 feet.
+The lift force of the aircraft is 45937.500 Newtons.
+The drag force of the aircraft is 612.500 Newtons.
+The weight of the aircraft is 49050.000 Newtons.
+The acceleration of the aircraft is 1.244 m/s^2.
+The velocity of the aircraft is 62.444 m/s.
+The distance traveled by the aircraft is 562.220 meters.
