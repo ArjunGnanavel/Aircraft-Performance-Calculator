@@ -21,16 +21,17 @@ acceleration=2 #m/s^2
 time=10 #seconds
 
 def pretty_print(range,endurance,totalWeight,gc_position,lift,drag,weight,acceleration,velocity,distance):
-    print(f"The range of the aircraft is {range:.2f} miles.")
-    print(f"The endurance of the aircraft is {endurance:.2f} hours.")
-    print(f"The total weight of everything in the aircraft is {totalWeight} pounds.")
-    print(f"The center of gravity of the aircraft is at {gc_position:.3f} feet.")
-    print(f"The lift force of the aircraft is {lift:.3f} Newtons.")
-    print(f"The drag force of the aircraft is {drag:.3f} Newtons.")
-    print(f"The weight of the aircraft is {weight:.3f} Newtons.")
-    print(f"The acceleration of the aircraft is {acceleration:.3f} m/s^2.")
-    print(f"The velocity of the aircraft is {velocity:.3f} m/s.")
-    print(f"The distance traveled by the aircraft is {distance:.3f} meters.")
+    return (
+    f"The range of the aircraft is {range:.2f} miles.\n"
+    f"The endurance of the aircraft is {endurance:.2f} hours.\n"
+    f"The total weight of everything in the aircraft is {totalWeight} pounds.\n"
+    f"The center of gravity of the aircraft is at {gc_position:.3f} feet.\n"
+    f"The lift force of the aircraft is {lift:.3f} Newtons.\n"
+    f"The drag force of the aircraft is {drag:.3f} Newtons.\n"
+    f"The weight of the aircraft is {weight:.3f} Newtons.\n"
+    f"The acceleration of the aircraft is {acceleration:.3f} m/s^2.\n"
+    f"The velocity of the aircraft is {velocity:.3f} m/s.\n"
+    f"The distance traveled by the aircraft is {distance:.3f} meters.\n")
 
 def calc_endurance(fuel_capacity,fuel_cons_rate):
     endurance=fuel_capacity/fuel_cons_rate
@@ -64,8 +65,8 @@ def calc_lift(rho,velocity,s,cl):
 def calc_drag(rho,velocity,s,cd):
     drag=.5*rho*velocity**2*s*cd
     return drag
-def calc_dist(velocity,time,acceleration):
-    distance=velocity*time+.5*acceleration*time**2
+def calc_dist(initial_velocity,time,acceleration):
+    distance=initial_velocity*time+.5*acceleration*time**2
     return distance
 
 endurance=calc_endurance(fuel_capacity,fuel_cons_rate)
@@ -77,7 +78,10 @@ lift=calc_lift(rho,in_vel,s,cl)
 drag=calc_drag(rho,in_vel,s,cd)
 
 acc=calc_acc(lift,thrust,weight,drag,mass)
-vel=calc_vel(in_vel,acceleration,time)
-dist=calc_dist(vel,time,acc)
+vel=calc_vel(in_vel,acc,time)
+dist=calc_dist(in_vel,time,acc)
 
-pretty_print(range,endurance,totalWeight,gc,lift,drag,weight,acc,vel,dist)
+hi=pretty_print(range,endurance,totalWeight,gc,lift,drag,weight,acc,vel,dist)
+
+with open('Aircraft_Performance.txt','w') as file:
+    file.write(hi)
